@@ -1,0 +1,159 @@
+* {
+	box-sizing: border-box;
+	color: #4e4e4e;
+	font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+	margin: 0;
+}
+
+.col-4 {
+	width: 33.33333%;
+}
+
+.wrapper {
+	width: min(80%, 1280px);
+	margin: 1% auto;
+}
+
+.card__image__short {
+	width: 100%;
+	height: 200px;
+	flex: 0 0 200px;
+	margin-bottom: 16px;
+}
+
+.card .card__image__short img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+#cards {
+	width: 100%;
+	border-top: 1px solid #d8dbdd;
+	border-left: 1px solid #d8dbdd;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+}
+
+#cards .card {
+	min-width: 0;
+	min-height: 390px;
+	padding: 24px;
+	border-bottom: 1px solid #d8dbdd;
+	border-right: 1px solid #d8dbdd;
+	display: flex;
+	flex-direction: column;
+}
+
+.card__text {
+	flex: 1 0 auto;
+	font-size: 16px;
+	line-height: 1.4;
+	overflow-wrap: anywhere;
+}
+
+.card__text p {
+	margin: 0 0 12px;
+}
+
+.card__text-title {
+	font-weight: 700;
+}
+
+.card__cost {
+	width: 100%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	margin-top: auto;
+	padding-top: 20px;
+}
+
+.card__cost h5 {
+	font-size: 20px;
+	font-weight: 700;
+	margin: 0;
+	white-space: nowrap;
+}
+
+.card__cost button {
+	min-width: 88px;
+	height: 46px;
+	padding: 0 12px;
+	background-color: #0069ab;
+	color: #fff;
+	font-size: 16px;
+	border-radius: 10px;
+	font-weight: 700;
+	border: none;
+	white-space: nowrap;
+}
+
+.card__cost button:hover {
+	cursor: pointer;
+	background-color: #2c7aab;
+}
+
+.add a {
+	display: block;
+	width: min(30%, 360px);
+	min-width: 220px;
+	min-height: 50px;
+	margin: 24px auto;
+	padding: 14px 18px;
+	background-color: #0069ab;
+	color: #fff;
+	font-size: 18px;
+	border-radius: 10px;
+	font-weight: 700;
+	text-decoration: none;
+	text-align: center;
+}
+
+.add a:hover {
+	cursor: pointer;
+	background-color: #2c7aab;
+}
+
+.card_hover:hover {
+	cursor: pointer;
+}
+
+.card_hover:hover p.card__text-title {
+	animation: p-color 0.3s forwards;
+}
+
+@keyframes p-color {
+	from { color: black; }
+	to { color: darkorange; }
+}
+
+@media (max-width: 900px) {
+	.wrapper {
+		width: 92%;
+	}
+
+	.col-4 {
+		width: 50%;
+	}
+}
+
+@media (max-width: 600px) {
+	.col-4 {
+		width: 100%;
+	}
+
+	#cards .card {
+		min-height: 360px;
+		padding: 20px;
+	}
+
+	.add a {
+		width: 100%;
+	}
+}

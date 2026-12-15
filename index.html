@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Программирование в среде JavaScript</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header>
+		<h1 align="center">Массивы и коллекции</h1>
+	</header>
+
+	<h2 align="center">Каталог товаров</h2>
+
+	<div class="wrapper">
+		
+		<div id="cards">
+
+			<div class="card col-4 card_hover">
+				<div class="card__image__short">
+					<img src="images/Logitech-K120.jpg" alt="Клавиатура Logitech K120">
+				</div>
+				<div class="card__text">
+					<p class="card__text-title">Клавиатура Logitech K120</p>
+					<p>Мембранная, Проводная, USB, Черный</p>
+				</div>
+				<div class="card__cost">
+					<h5>2 035 ₽</h5>
+					<button href="#">Купить</button>
+				</div>
+			</div>
+
+			<div class="card col-4 card_hover">
+				<div class="card__image__short">
+				<img src="images/Samsung-MZ-77E500BW.jpg" alt="SSD Samsung 870 EVO">
+				</div>
+				<div class="card__text">
+					<p class="card__text-title">Накопитель SSD 2.5'' Samsung MZ-77E500BW</p>
+					<p>870 EVO 500GB SATA 6Gb/s V-NAND 3bit MLC 560/530MB/s IOPS 98K/88K MTBF 1.5M</p>
+				</div>
+				<div class="card__cost">
+					<h5>4 654 ₽</h5>
+					<button href="#">Купить</button>
+				</div>
+			</div>
+
+			<div class="card col-4 card_hover">
+				<div class="card__image__short">
+				<img src="images/Samsung-MZ-V8P1T0BW.jpg" alt="SSD Samsung 980 PRO">
+				</div>
+				<div class="card__text">
+					<p class="card__text-title">Накопитель SSD M.2 2280 Samsung MZ-V8P1T0BW</p>
+					<p>980 PRO 1TB PCIe Gen 4.0 x4 NVMe V-NAND 3-bit MLC 7000/5000MB/s IOPs 1000K/1000K MTBF 1.5M</p>
+				</div>
+				<div class="card__cost">
+					<h5>9 364 ₽</h5>
+					<button href="#">Купить</button>
+				</div>
+			
+			</div>
+
+		</div>
+	
+	</div> 
+		
+	<div class="add">
+		<a href="add.html">Добавить товар</a>
+	</div>
+
+	<script>
+		const storageKey = 'products';
+		const initialProducts = [
+			{
+				name: "Монитор 23.8' ASUS VA24EHL",
+				description: '1920x1080, IPS LED, 5ms, 250 cd/m, 178°/178°, 100M:1, D-Sub, DVI, HDMI, 75Hz, колонки, GamePlus Tec., HAS, Tilt, Swivel, Pivot, VESA, Black',
+				price: 12760,
+				image: 'images/ASUS-VA24EHL.jpg'
+			},
+			{
+				name: 'Мышь Logitech B100 910-003357',
+				description: 'black, USB, 800dpi',
+				price: 588,
+				image: 'images/Logitech-B100.jpg'
+			},
+			{
+				name: 'Ноутбук Acer Nitro 5 AN NH.QFWEP.006',
+				description: 'i7-12700H/8GB/512GB SSD/RTX 3060 6GB/17.3" FHD TFT IPS/noDVD/cam/BT/WiFi/noOS/EN kbd/black',
+				price: 195846,
+				image: 'images/Acer-Nitro-5-AN.jpg'
+			}
+		];
+
+		function getProducts() {
+			try {
+				const savedProducts = localStorage.getItem(storageKey);
+				if (savedProducts === null) {
+					localStorage.setItem(storageKey, JSON.stringify(initialProducts));
+					return initialProducts;
+				}
+
+				const products = JSON.parse(savedProducts);
+				return savedList;
+			} catch (error) {
+				console.error('Не удалось прочитать список товаров из localStorage.', error);
+				return initialProducts;
+			}
+		}
+
+		function createProductCard(product, index) {
+			const card = document.createElement('div');
+			card.className = 'card col-4 card_hover';
+
+			const imageWrapper = document.createElement('div');
+			imageWrapper.className = 'card__image__short';
+			const image = document.createElement('img');
+			image.src = product.image;
+			image.alt = product.name;
+			imageWrapper.append(image);
+
+			const text = document.createElement('div');
+			text.className = 'card__text';
+			const title = document.createElement('p');
+			title.className = 'card__text-title';
+			title.textContent = product.name;
+			const description = document.createElement('p');
+			description.textContent = product.description;
+			text.append(title, description);
+
+			const cost = document.createElement('div');
+			cost.className = 'card__cost';
+			const price = document.createElement('h5');
+			price.textContent = `${Number(product.price).toLocaleString('ru-RU')} ₽`;
+			const buyButton = document.createElement('button');
+			buyButton.type = 'button';
+			buyButton.textContent = 'Купить';
+			cost.append(price, buyButton);
+			const removeButton = document.createElement('button');
+						removeButton.textContent = 'Удалить';
+						removeButton.onclick = () => {
+							const products = getProducts();
+							products.splice(index, 1);
+							localStorage.setItem(storageKey, JSON.stringify(products));
+							card.remove();
+						};
+			
+			card.append(imageWrapper, text, cost, removeButton);
+			return card;
+			
+		}
+
+		const cards = document.getElementById('cards');
+		getProducts().forEach((product, index) => cards.append(createProductCard(product, index)));
+	</script>
+
+	<footer align="center">
+		<h3>Добро пожаловать на v1svaldis.dev</h3>
+		<a href="https://yyyy.v1svaldis.dev/" target="_blank">v1svaldis.dev</a>
+	</footer>	
+</body>
+</html>

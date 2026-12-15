@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Программирование в среде JavaScript</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header>
+		<h1 align="center">Массивы и коллекции</h1>
+	</header>
+	
+	<h2 align="center">Добавление товара</h2>
+
+	<div class="wrapper">
+		<a href="index.html">Назад к каталогу товаров</a>
+	</div>
+
+	<script>
+		const storageKey = 'products';
+
+		function addProduct() {
+			const name = prompt('Введите название товара:');
+			if (name === null) return;
+
+			const description = prompt('Введите описание товара:');
+			if (description === null) return;
+
+			const priceInput = prompt('Введите цену товара:');
+			if (priceInput === null) return;
+
+			const image = prompt('Введите путь к изображению (например, images/ASUS-VA24EHL.jpg):');
+			if (image === null) return;
+
+			const price = Number(priceInput.replace(/[\s\u00a0]/g, '').replace(',', '.'));
+			if (!name.trim() || !description.trim() || !priceInput.trim() || !image.trim() || !Number.isFinite(price) || price < 0) {
+				alert('Проверьте данные: название, описание, цена и путь к изображению должны быть заполнены, а цена не может быть отрицательной.');
+				return;
+			}
+
+			let products = [];
+			try {
+				const savedProducts = localStorage.getItem(storageKey);
+				products = savedProducts ? JSON.parse(savedProducts) : [];
+				if (!Array.isArray(products)) products = [];
+			} catch (error) {
+				alert('Не удалось прочитать список товаров из localStorage.');
+				return;
+			}
+
+			products.push({
+				name: name.trim(),
+				description: description.trim(),
+				price,
+				image: image.trim()
+			});
+
+			try {
+				localStorage.setItem(storageKey, JSON.stringify(products));
+				alert('Товар сохранён. Вернитесь в каталог по ссылке ниже.');
+			} catch (error) {
+				alert('Не удалось сохранить товар в localStorage.');
+			}
+		}
+
+		addProduct();
+	</script>
+
+	<footer align="center">
+		<h3>Добро пожаловать на v1svaldis.dev</h3>
+		<a href="https://yyyy.v1svaldis.dev/" target="_blank">v1svaldis.dev</a>
+	</footer>	
+</body>
+</html>
